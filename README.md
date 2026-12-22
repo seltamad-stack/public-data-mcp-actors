@@ -1,5 +1,7 @@
 # Public-Data MCP Actors
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-seltamad-stack-public-data-mcp-actors-14768a3f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-seltamad-stack-public-data-mcp-actors-14768a3f)
+
 [![MCP Compatible](https://img.shields.io/badge/MCP-Compatible-6E56CF?style=flat-square)](#option-1-self-hosted-mcp-server-nodejs--docker)
 [![Apify Store](https://img.shields.io/badge/Apify%20Store-5%20Live%20Actors-00B140?style=flat-square)](https://apify.com/unruffled_blackboard)
 [![Zero CAPTCHA](https://img.shields.io/badge/Architecture-100%25%20Official%20APIs-0EA5E9?style=flat-square)](#why-official-api-only-architecture)
