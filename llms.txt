@@ -1,0 +1,56 @@
+# Public-Data MCP Actors (Apify Store)
+
+> Five fast, HTTP-only Apify Actors exposing official public U.S. regulatory, financial, open-source CVE, and developer-signal APIs as normalized JSON + LLM-ready Markdown via the Model Context Protocol (MCP) and REST APIs.
+
+- Maintainer: seltamad-stack
+- Apify Publisher: https://apify.com/unruffled_blackboard
+- Hosted MCP Endpoint (all 5 tools): https://mcp.apify.com/?tools=unruffled_blackboard/sec-edgar-filings-normalizer,unruffled_blackboard/osv-npm-cve-auditor,unruffled_blackboard/fda-recalls-enforcement,unruffled_blackboard/federal-register-rules,unruffled_blackboard/github-hn-tech-signals
+- Machine-Readable Catalog: ./mcp-catalog.json
+- Pricing Model: Pay-Per-Event (PPE), $0 upfront subscription, zero-CAPTCHA official APIs only.
+
+## Actors
+
+### 1. SEC EDGAR Filings & Form 4 / 8-K / 10-K Normalizer
+- Actor ID: `unruffled_blackboard/sec-edgar-filings-normalizer`
+- Store URL: https://apify.com/unruffled_blackboard/sec-edgar-filings-normalizer
+- Data Sources: Official SEC EDGAR APIs (`data.sec.gov`, `sec.gov`)
+- Pricing: $0.005 actor start + $0.002 per normalized filing record (Free tier; up to 30% discount on higher Apify tiers)
+- Key Inputs: `tickers` (string[]), `forms` (string[], default `["4","8-K","10-K","10-Q"]`), `limitPerTicker` (1-100), `includeMarkdownSummary` (boolean)
+- Key Outputs: `ticker`, `cik`, `companyName`, `form`, `filingDate`, `reportDate`, `accessionNumber`, `primaryDocumentUrl`, `secViewerUrl`, `description`, `markdownSummary`
+
+### 2. Open-Source Package CVE & Risk Auditor (npm, PyPI, Go, Cargo)
+- Actor ID: `unruffled_blackboard/osv-npm-cve-auditor`
+- Store URL: https://apify.com/unruffled_blackboard/osv-npm-cve-auditor
+- Data Sources: Official OSV.dev API (`api.osv.dev`) + npm, PyPI, crates.io, and Go registries
+- Pricing: $0.00005 actor start + $0.005 per audited package (Free tier; up to 30% discount on higher Apify tiers)
+- Key Inputs: `packages` (`[{ ecosystem, name, version? }]`), `includeTransitiveHint` (boolean), `includeMarkdownReport` (boolean)
+- Key Outputs: `ecosystem`, `name`, `queriedVersion`, `latestVersion`, `isOutdated`, `license`, `deprecated`, `vulnerabilityCount`, `criticalHighCount`, `vulnerabilities`, `riskScore` (0-100), `riskLevel`, `riskFactors`, `markdownSummary`
+
+### 3. FDA Recalls & Enforcement Tracker (Food, Drug, Device)
+- Actor ID: `unruffled_blackboard/fda-recalls-enforcement`
+- Store URL: https://apify.com/unruffled_blackboard/fda-recalls-enforcement
+- Data Sources: Official U.S. FDA openFDA Enforcement API (`api.fda.gov`)
+- Pricing: $0.005 actor start + $0.003 per recall record (Free tier; up to 30% discount on higher Apify tiers)
+- Key Inputs: `categories` (`["food","drug","device"]`), `classification` (`"Class I"`, `"Class II"`, `"Class III"`, or `""`), `searchQuery` (string), `limitPerCategory` (1-100), `includeMarkdownSummary` (boolean)
+- Key Outputs: `category`, `recallNumber`, `status`, `classification`, `productDescription`, `reasonForRecall`, `recallingFirm`, `state`, `country`, `recallInitiationDate`, `reportDate`, `distributionPattern`, `voluntaryMandated`, `markdownSummary`
+
+### 4. US Federal Register Rules, Executive Orders & Notices API
+- Actor ID: `unruffled_blackboard/federal-register-rules`
+- Store URL: https://apify.com/unruffled_blackboard/federal-register-rules
+- Data Sources: Official Federal Register API (`federalregister.gov/api/v1/documents.json`)
+- Pricing: $0.005 actor start + $0.003 per document (Free tier; up to 30% discount on higher Apify tiers)
+- Key Inputs: `query` (string), `documentTypes` (`["RULE","PRORULE","PRESDOCU","NOTICE"]`), `agencies` (string[]), `limit` (1-100), `includeMarkdownSummary` (boolean)
+- Key Outputs: `documentNumber`, `title`, `type`, `publicationDate`, `agencies`, `abstract`, `htmlUrl`, `pdfUrl`, `citation`, `significant`, `markdownSummary`
+
+### 5. Hacker News & GitHub Trending Tech Signals (MCP & AI Feed)
+- Actor ID: `unruffled_blackboard/github-hn-tech-signals`
+- Store URL: https://apify.com/unruffled_blackboard/github-hn-tech-signals
+- Data Sources: Official Algolia Hacker News API (`hn.algolia.com`) & GitHub Search API (`api.github.com`)
+- Pricing: $0.005 actor start + $0.003 per signal record (Free tier; up to 30% discount on higher Apify tiers)
+- Key Inputs: `keywords` (string[]), `sources` (`["hackernews","github"]`), `limitPerSource` (1-50), `minPointsOrStars` (integer), `includeMarkdownSummary` (boolean)
+- Key Outputs: `source`, `keyword`, `id`, `title`, `url`, `discussionUrl`, `author`, `score`, `commentsOrForks`, `language`, `createdAt`, `summary`, `markdownSummary`
+
+## Docs
+- [README.md](./README.md): Full MCP setup for Claude Desktop, Cursor, Windsurf, Antigravity, Python/Node.js snippets, and n8n/Make guides.
+- [mcp-catalog.json](./mcp-catalog.json): Structured JSON tool catalog.
+- [DIRECTORIES.md](./DIRECTORIES.md): Free MCP directory submission checklist and awesome-mcp-servers PR template.

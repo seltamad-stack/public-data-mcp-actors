@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "catalogVersion": "1.0.0",
+  "name": "public-data-mcp-actors",
+  "description": "Suite of 5 fast, HTTP-only, official-API Apify Actors providing normalized JSON and LLM/MCP-ready Markdown summaries for SEC EDGAR, OSV.dev CVE auditing, FDA recalls, US Federal Register rules, and Hacker News / GitHub tech signals.",
+  "repository": "https://github.com/seltamad-stack/public-data-mcp-actors",
+  "license": "MIT",
+  "mcp": {
+    "transport": "streamable-http",
+    "baseEndpoint": "https://mcp.apify.com",
+    "allToolsEndpoint": "https://mcp.apify.com/?tools=unruffled_blackboard/sec-edgar-filings-normalizer,unruffled_blackboard/osv-npm-cve-auditor,unruffled_blackboard/fda-recalls-enforcement,unruffled_blackboard/federal-register-rules,unruffled_blackboard/github-hn-tech-signals",
+    "authHeader": "Authorization: Bearer <APIFY_TOKEN>"
+  },
+  "actors": [
+    {
+      "id": "unruffled_blackboard/sec-edgar-filings-normalizer",
+      "name": "SEC EDGAR Filings & Form 4 / 8-K / 10-K Normalizer",
+      "category": "finance-compliance",
+      "storeUrl": "https://apify.com/unruffled_blackboard/sec-edgar-filings-normalizer",
+      "mcpEndpoint": "https://mcp.apify.com/?tools=unruffled_blackboard/sec-edgar-filings-normalizer",
+      "officialApis": [
+        "https://www.sec.gov/files/company_tickers.json",
+        "https://data.sec.gov/submissions/"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "actorStartUsd": 0.005,
+        "primaryEventName": "Normalized SEC Filing",
+        "primaryEventUsdFreeTier": 0.002,
+        "primaryEventUsdGoldTier": 0.0014
+      },
+      "exampleInput": {
+        "tickers": ["AAPL", "MSFT"],
+        "forms": ["4", "8-K", "10-K", "10-Q"],
+        "limitPerTicker": 5,
+        "includeMarkdownSummary": true
+      },
+      "outputFields": [
+        "ticker",
+        "cik",
+        "companyName",
+        "form",
+        "filingDate",
+        "reportDate",
+        "accessionNumber",
+        "primaryDocumentUrl",
+        "secViewerUrl",
+        "description",
+        "markdownSummary"
+      ],
+      "tags": ["sec-edgar", "insider-trading", "form-4", "10-k", "finance", "mcp"]
+    },
+    {
+      "id": "unruffled_blackboard/osv-npm-cve-auditor",
+      "name": "Open-Source Package CVE & Risk Auditor (npm, PyPI, Go, Cargo)",
+      "category": "security-devsecops",
+      "storeUrl": "https://apify.com/unruffled_blackboard/osv-npm-cve-auditor",
+      "mcpEndpoint": "https://mcp.apify.com/?tools=unruffled_blackboard/osv-npm-cve-auditor",
+      "officialApis": [
+        "https://api.osv.dev/v1/querybatch",
+        "https://registry.npmjs.org",
+        "https://pypi.org/pypi/",
+        "https://crates.io/api/v1/crates/",
+        "https://proxy.golang.org"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "actorStartUsd": 0.00005,
+        "primaryEventName": "Package Audited",
+        "primaryEventUsdFreeTier": 0.005,
+        "primaryEventUsdGoldTier": 0.0035
+      },
+      "exampleInput": {
+        "packages": [
+          { "ecosystem": "npm", "name": "lodash", "version": "4.17.20" },
+          { "ecosystem": "PyPI", "name": "requests", "version": "2.31.0" }
+        ],
+        "includeTransitiveHint": true,
+        "includeMarkdownReport": true
+      },
+      "outputFields": [
+        "ecosystem",
+        "name",
+        "queriedVersion",
+        "latestVersion",
+        "isOutdated",
+        "license",
+        "deprecated",
+        "publishAgeDays",
+        "vulnerabilityCount",
+        "criticalHighCount",
+        "vulnerabilities",
+        "riskScore",
+        "riskLevel",
+        "riskFactors",
+        "markdownSummary"
+      ],
+      "tags": ["osv", "cve", "sbom", "npm", "pypi", "cargo", "go", "security", "mcp"]
+    },
+    {
+      "id": "unruffled_blackboard/fda-recalls-enforcement",
+      "name": "FDA Recalls & Enforcement Tracker (Food, Drug, Device)",
+      "category": "healthcare-compliance",
+      "storeUrl": "https://apify.com/unruffled_blackboard/fda-recalls-enforcement",
+      "mcpEndpoint": "https://mcp.apify.com/?tools=unruffled_blackboard/fda-recalls-enforcement",
+      "officialApis": [
+        "https://api.fda.gov/food/enforcement.json",
+        "https://api.fda.gov/drug/enforcement.json",
+        "https://api.fda.gov/device/enforcement.json"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "actorStartUsd": 0.005,
+        "primaryEventName": "FDA Recall Record",
+        "primaryEventUsdFreeTier": 0.003,
+        "primaryEventUsdGoldTier": 0.0021
+      },
+      "exampleInput": {
+        "categories": ["food", "drug", "device"],
+        "classification": "Class I",
+        "searchQuery": "listeria",
+        "limitPerCategory": 10,
+        "includeMarkdownSummary": true
+      },
+      "outputFields": [
+        "category",
+        "recallNumber",
+        "status",
+        "classification",
+        "productDescription",
+        "reasonForRecall",
+        "recallingFirm",
+        "state",
+        "country",
+        "recallInitiationDate",
+        "reportDate",
+        "distributionPattern",
+        "voluntaryMandated",
+        "markdownSummary"
+      ],
+      "tags": ["openfda", "fda", "recalls", "healthcare", "food-safety", "compliance", "mcp"]
+    },
+    {
+      "id": "unruffled_blackboard/federal-register-rules",
+      "name": "US Federal Register Rules, Executive Orders & Notices API",
+      "category": "legal-regulatory",
+      "storeUrl": "https://apify.com/unruffled_blackboard/federal-register-rules",
+      "mcpEndpoint": "https://mcp.apify.com/?tools=unruffled_blackboard/federal-register-rules",
+      "officialApis": [
+        "https://www.federalregister.gov/api/v1/documents.json"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "actorStartUsd": 0.005,
+        "primaryEventName": "Federal Register Document",
+        "primaryEventUsdFreeTier": 0.003,
+        "primaryEventUsdGoldTier": 0.0021
+      },
+      "exampleInput": {
+        "query": "artificial intelligence",
+        "documentTypes": ["RULE", "PRORULE", "PRESDOCU"],
+        "agencies": ["food-and-drug-administration"],
+        "limit": 10,
+        "includeMarkdownSummary": true
+      },
+      "outputFields": [
+        "documentNumber",
+        "title",
+        "type",
+        "publicationDate",
+        "agencies",
+        "abstract",
+        "htmlUrl",
+        "pdfUrl",
+        "citation",
+        "significant",
+        "markdownSummary"
+      ],
+      "tags": ["federal-register", "executive-orders", "regulatory", "legal-ai", "policy", "mcp"]
+    },
+    {
+      "id": "unruffled_blackboard/github-hn-tech-signals",
+      "name": "Hacker News & GitHub Trending Tech Signals (MCP & AI Feed)",
+      "category": "developer-intelligence",
+      "storeUrl": "https://apify.com/unruffled_blackboard/github-hn-tech-signals",
+      "mcpEndpoint": "https://mcp.apify.com/?tools=unruffled_blackboard/github-hn-tech-signals",
+      "officialApis": [
+        "https://hn.algolia.com/api/v1/search_by_date",
+        "https://api.github.com/search/repositories"
+      ],
+      "pricing": {
+        "model": "PAY_PER_EVENT",
+        "actorStartUsd": 0.005,
+        "primaryEventName": "Tech Signal Record",
+        "primaryEventUsdFreeTier": 0.003,
+        "primaryEventUsdGoldTier": 0.0021
+      },
+      "exampleInput": {
+        "keywords": ["AI agent", "MCP"],
+        "sources": ["hackernews", "github"],
+        "limitPerSource": 10,
+        "minPointsOrStars": 50,
+        "includeMarkdownSummary": true
+      },
+      "outputFields": [
+        "source",
+        "keyword",
+        "id",
+        "title",
+        "url",
+        "discussionUrl",
+        "author",
+        "score",
+        "commentsOrForks",
+        "language",
+        "createdAt",
+        "summary",
+        "markdownSummary"
+      ],
+      "tags": ["hacker-news", "github", "tech-signals", "ai-agents", "trend-monitoring", "mcp"]
+    }
+  ]
+}
